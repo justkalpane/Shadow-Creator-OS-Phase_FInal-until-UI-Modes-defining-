@@ -1,0 +1,69 @@
+version: 3
+phase: phase1
+mode: n8n-first
+wave_p0_update_note: >
+  P0-A promotion adds WF-100 and WF-200 to canonical workflow registry.
+
+constitutional_authority_ref: docs/01-architecture/canonical_authority_precedence.md
+prompt_registry_interlock_ref: docs/01-architecture/prompt_registry_interlock_law.md
+empire_registry_ref: registries/empire_registry.instance.json
+decision_packet_register_ref: registries/decision_packet_register.yaml
+build_blocker_matrix_ref: registries/build_blocker_matrix.yaml
+
+repo_present_workflow_family_register: registries/repo_present_workflow_family.yaml
+not_yet_repo_present_workflow_pack_register: registries/not_yet_repo_present_workflow_packs.yaml
+
+workflows:
+  - workflow_id: WF-000
+    name: health_check
+    class: system
+    artifact_status: starter_wired
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/system/WF-000-health-check.json
+    manifest_file: n8n/manifests/WF-000-health-check.manifest.yaml
+
+  - workflow_id: WF-900
+    name: error_handler
+    class: system
+    artifact_status: starter_wired
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/system/WF-900-error-handler.json
+    manifest_file: n8n/manifests/WF-900-error-handler.manifest.yaml
+
+  - workflow_id: WF-001
+    name: dossier_create
+    class: parent
+    artifact_status: starter_wired
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/parent/WF-001-dossier-create.json
+    manifest_file: n8n/manifests/WF-001-dossier-create.manifest.yaml
+
+  - workflow_id: WF-010
+    name: parent_orchestrator
+    class: parent
+    artifact_status: starter_wired
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/parent/WF-010-parent-orchestrator.json
+    manifest_file: n8n/manifests/WF-010-parent-orchestrator.manifest.yaml
+
+  - workflow_id: WF-100
+    name: topic_intelligence_pack
+    class: parent_pack
+    artifact_status: repo_present
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/parent/WF-100-topic-intelligence.json
+    manifest_file: n8n/manifests/WF-100-topic-intelligence.manifest.yaml
+
+  - workflow_id: WF-200
+    name: script_intelligence_pack
+    class: parent_pack
+    artifact_status: repo_present
+    runtime_status: not_built_live
+    validation_status: repo_checks_present
+    source_file: n8n/workflows/parent/WF-200-script-intelligence.json
+    manifest_file: n8n/manifests/WF-200-script-intelligence.manifest.yaml
